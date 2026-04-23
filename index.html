@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora Algebraica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h2>Calculadora Algebraica</h2>
+  <h3 id="tipoBinomio">Esperando expresión...</h3>
+
+  <main>
+    <!-- Entrada de expresión -->
+    <div class="expresion-container">
+      <input type="text" id="expresion" placeholder="Ej: (5m^2 + 3n^3)^2" readonly />
+
+      <!-- Interruptor para mostrar procedimiento -->
+      <label class="switch">
+        <input type="checkbox" id="toggleProcedimiento" onchange="mostrarProcedimiento()" />
+        
+        <span class="slider"></span>
+      </label>
+      <hr />
+    </div>
+
+    <div class="input-button">
+      <textarea class="procedimiento-textarea" id="procedimiento" rows="8" readonly placeholder="Aquí aparecerá el procedimiento..."></textarea>
+   
+      <button id="operaciones" class="btn-ayuda" onclick="mostrarOperaciones()">📘</button>
+      <button id="historial" class="btn-ayuda" onclick="mostrarHistorial()">📘</button>
+      <button id="emergencia" class="btn-alerta" onclick="mostrarAlerta()">📍</button>
+    </div>
+
+    <!-- Teclado virtual -->
+    <section class="teclado">
+      <button onclick="agregar('1')">1</button>
+      <button onclick="agregar('2')">2</button>
+      <button onclick="agregar('3')">3</button>
+      <button onclick="agregar('*')">*</button>
+      <button id="btn-a" class="btn">a</button>
+      <button id="btn-b" class="btn">b</button>
+      <button onclick="agregar('4')">4</button>
+      <button onclick="agregar('5')">5</button>
+      <button onclick="agregar('6')">6</button>
+      <button onclick="agregar('+')">+</button>
+      <button id="btn-x" class="btn">x</button>
+      <button id="btn-y" class="btn">y</button>
+      <button onclick="agregar('7')">7</button>
+      <button onclick="agregar('8')">8</button>
+      <button onclick="agregar('9')">9</button>
+      <button onclick="agregar('-')">-</button>
+      <button id="bto-√" class="btn">√</button>
+      <button id="bto-≠" class="btn">≠</button>
+      <button onclick="agregar('.')">.</button>
+      <button onclick="agregar('0')">0</button>
+      <button onclick="agregar('^')">^</button>
+      <button onclick="agregar('/')">/</button>
+      <button onclick="agregar('(')">(</button>
+      <button onclick="agregar(')')">)</button>
+    </section>
+
+    <!-- Botones de acción -->
+    <section class="acciones">
+      <button onclick="limpiar()">🧹 Limpiar</button>
+      <button onclick="resolver()">🧮 Calcular</button>
+      <button onclick="borrar()">⌫ Borrar</button>
+    </section>
+  </main>
+
+  <!-- Selector dinámico de teclas -->
+  <div id="selector-teclas" class="selector-teclas" style="display: none;"></div>
+  <div id="selector-signos" class="selector-teclas" style="display: none;"></div>
+
+  <!-- Enlace al script -->
+  <script src="script.js"></script>
+</body>
+</html>

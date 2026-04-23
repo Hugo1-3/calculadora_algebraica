@@ -1,0 +1,382 @@
+/* =======================================
+   Estilos Futuristas para Calculadora
+   ======================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0a;
+  color: #00ffea;
+  font-family: 'Orbitron', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+h2 {
+  text-shadow: 0 0 10px #00ffea;
+  z-index: 1;
+  position: relative;
+  text-align: center;
+  top: 210px;
+}
+h3 {
+  left: 20px;
+  top: 281px;
+  margin-top: 0.5rem;
+  font-weight: 400;
+  color: #66fcf1;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Expresion container: input e interruptor */
+.expresion-container {
+  position: relative;
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+.expresion-container #expresion {
+  width: 100%;
+  padding: 0.75rem 2.5rem;
+  font-size: 1.25rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #00ffea;
+  border-radius: 0.5rem;
+  color: #00ffea;
+  outline: none;
+}
+
+#inputAlerta.superpuesto-alerta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.75rem 2.5rem;
+  font-size: 1.25rem;
+  background-color: rgba(0, 0, 0, 0.95); /* Fondo negro casi sólido */
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: #ff3c3c;
+  text-shadow: 0 0 6px #ff3c3c;
+  box-shadow: 0 0 8px #ff3c3c;
+  z-index: 3;
+  display: none;
+  pointer-events: none; /* No bloquea el input debajo */
+}
+
+@keyframes alertaGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px #ff3c3c;
+  }
+  50% {
+    box-shadow: 0 0 16px #ff3c3c;
+  }
+}
+
+/* Interruptor estilo futurista */
+.switch {
+  position: absolute;
+  left: 0px;
+  top: 77px;
+  transform: translateY(-50%);
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #222;
+  border: 2px solid #00ffea;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+.switch .slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #00ffea;
+  border-radius: 50%;
+  transition: 0.4s;
+  box-shadow: 0 0 8px #00ffea;
+}
+.switch input:checked + .slider {
+  background-color: #00ffea;
+}
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+  background-color: #0a0a0a;
+}
+
+/* Textarea de procedimiento superpuesta */
+.procedimiento-textarea {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #00ffea;
+  border-radius: 0.5rem;
+  color: #00ffea;
+  z-index: 1;
+  display: none;
+  resize: none;
+  max-height: 200px;
+}
+
+.procedimiento-textarea:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #00ffea;
+  background: rgba(0, 0, 0, 0.85);
+  color: #00ffea;
+}
+/* Mostrar textarea cuando el interruptor esté activado */
+#toggleProcedimiento:checked ~ .procedimiento-textarea {
+  display: block;
+}
+
+main {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #00ffea;
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 350px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  margin-top: 08rem;
+}
+
+/* Teclado virtual */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.teclado button {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #00ffea;
+  border-radius: 0.5rem;
+  color: #00ffea;
+  cursor: pointer;
+  text-shadow: 0 0 5px #00ffea;
+  transition:0.1s,0.3s;
+}
+.teclado button:hover {
+  background: rgba(0, 255, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Botones de acción */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.acciones button {
+  flex: 1;
+  margin: 0 0.25rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #00ffea;
+  border-radius: 0.5rem;
+  color: #00ffea;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:0.3s;
+}
+.acciones button:hover {
+  background: rgba(0, 255, 234, 0.2);
+}
+
+/*selector de teclas */
+.selector-teclas {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  background: #0a0a0a;
+  border: 2px solid #00ffea;
+  border-radius: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  width: 45px; /* Ancho similar a una tecla */
+  z-index: 999;
+  padding: 0;
+  box-shadow: 0 0 8px #00ffea;
+}
+
+.selector-teclas button {
+  padding: 0.5rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-bottom: 1px solid #00ffea;
+  color: #00ffea;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  text-shadow: 0 0 4px #00ffea;
+}
+
+.selector-teclas button:hover {
+  background: rgba(0, 255, 234, 0.2);
+}
+
+.selector-teclas::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, etc. */
+}
+
+/*boton*/
+.btn {
+  border: 2px solid #9b59b6 !important;
+  color: #f1c40f !important;
+  text-shadow: 0 0 5px #f1c40f;
+  background: rgba(155, 89, 182, 0.1);
+}
+.btn:hover {
+  background: rgba(155, 89, 182, 0.3);
+  transform: translateY(-2px);
+}
+
+/*ayuda*/
+.btn-ayuda {
+  position: absolute;
+  z-index: 4;
+  background-color: transparent;
+  border: 2px solid #00ffea;
+  border-radius: 5px;
+  color: #00ffea;
+  font-size: 1rem;
+  cursor: pointer;
+  display: none;
+  padding: 2px 6px;
+  text-shadow: 0 0 5px #00ffea;
+  backdrop-filter: blur(3px);
+}
+.btn-ayuda:hover {
+  background-color: #00ffea;
+  color: #0a0a0a;
+}
+
+.btn-alerta {
+  position: absolute;
+  z-index: 4;
+  background-color: rgba(255, 60, 60, 0.2);
+  border: 2px solid #ff3c3c;
+  border-radius: 5px;
+  color: #ff3c3c;
+  font-size: 1rem;
+  cursor: pointer;
+  display: none;
+  padding: 2px 6px;
+  text-shadow: 0 0 5px #ff3c3c;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 0 10px #ff3c3c;
+  animation: alertaPulse 1s infinite;
+}
+
+@keyframes alertaPulse {
+  0% {
+    box-shadow: 0 0 10px #ff3c3c;
+    background-color: rgba(255, 60, 60, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px #ff0000;
+    background-color: rgba(255, 60, 60, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 10px #ff3c3c;
+    background-color: rgba(255, 60, 60, 0.2);
+  }
+}
+
+#procedimiento::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+#procedimiento {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE y Edge Legacy */
+}
+
+#operaciones{
+  position:absolute;
+  top: -194px;              /* Dentro del textarea */
+  right: 18px;
+}
+
+#historial{
+  position: absolute;
+  top: -62px;              /* Dentro del textarea */
+  right: 18px;
+}
+#emergencia{
+  position:absolute;
+  top: -129px;              /* Dentro del textarea */
+  right: 17px;
+}
+  
+
+@keyframes pulsoRojo {
+  0%, 100% {
+    background-color: rgba(255, 60, 60, 0.3);
+    box-shadow: 0 0 8px #ff3c3c;
+  }
+  50% {
+    background-color: rgba(255, 0, 0, 0.6);
+    box-shadow: 0 0 16px #ff0000;
+  }
+  
+}
+
+.switch .slider.slider-alerta::before {
+  animation: pulsoRojo 1s infinite;
+}
+
+@keyframes pulsoBordeRojo {
+  0%, 100% {
+    border-color: #00ffea;
+    box-shadow: 0 0 0px transparent;
+  }
+  50% {
+    border-color: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+  }
+}
+
+.switch .slider.slider-alerta {
+  animation: pulsoBordeRojo 1s infinite;
+  background-color: #222; /* Tu color original del fondo */
+  border: 2px solid #ff3c3c; /* asegura que el borde sea visible */
+}
